@@ -56,6 +56,7 @@
     "name": "bytedance/deer-flow",
     "url": "https://github.com/bytedance/deer-flow",
     "prs": [
+      "[#8770](https://github.com/bytedance/deer-flow/pull/8770) — fix(agents): isolate tool progress for embedded threads",
       "[#7642](https://github.com/bytedance/deer-flow/pull/7642) — fix(uploads): resolve conversion settings in the parser worker",
       "[#7049](https://github.com/bytedance/deer-flow/pull/7049) — fix(skills): parse optimizer metadata as YAML",
       "[#7043](https://github.com/bytedance/deer-flow/pull/7043) — fix(skills): drain completed trigger evaluator output",

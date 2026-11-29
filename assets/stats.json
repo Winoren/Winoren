@@ -1,5 +1,5 @@
 {
-  "total": 184,
+  "total": 185,
   "repo_count": 24,
   "repos": [
     {
@@ -20,7 +20,7 @@
       "name": "bytedance/deer-flow",
       "stars": 85866,
       "avatar": "https://avatars.githubusercontent.com/u/4158466?v=4",
-      "count": 7,
+      "count": 8,
       "adopted": 0
     },
     {
@@ -179,6 +179,10 @@
     }
   ],
   "prs": [
+    {
+      "html_url": "https://github.com/bytedance/deer-flow/pull/8770",
+      "merged_at": "2026-11-29T01:38:54Z"
+    },
     {
       "html_url": "https://github.com/Tencent/WeKnora/pull/5145",
       "merged_at": "2026-11-26T02:36:44Z"
