@@ -326,6 +326,8 @@
   {
     "name": "agentscope-ai/agentscope",
     "prs": [
+      "[#4399](https://github.com/agentscope-ai/agentscope/pull/4399) — fix(app): reject new chat runs during registry shutdown",
+      "[#4396](https://github.com/agentscope-ai/agentscope/pull/4396) — fix(pipeline): drain member cleanup through repeated cancellation",
       "[#4339](https://github.com/agentscope-ai/agentscope/pull/4339) — fix(agent): shield context compression through repeated cancellation",
       "[#4337](https://github.com/agentscope-ai/agentscope/pull/4337) — perf(asr): assemble DashScope partial transcripts on read",
       "[#4240](https://github.com/agentscope-ai/agentscope/pull/4240) — fix(rag): cancel sibling knowledge-base searches",

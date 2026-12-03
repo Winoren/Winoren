@@ -1,5 +1,5 @@
 {
-  "total": 189,
+  "total": 191,
   "repo_count": 24,
   "repos": [
     {
@@ -174,11 +174,19 @@
       "avatar": "https://avatars.githubusercontent.com/u/211762292?v=4",
       "name": "agentscope-ai/agentscope",
       "stars": 36795,
-      "count": 10,
+      "count": 12,
       "adopted": 0
     }
   ],
   "prs": [
+    {
+      "html_url": "https://github.com/agentscope-ai/agentscope/pull/4399",
+      "merged_at": "2026-12-03T08:16:50Z"
+    },
+    {
+      "html_url": "https://github.com/agentscope-ai/agentscope/pull/4396",
+      "merged_at": "2026-12-03T08:16:23Z"
+    },
     {
       "html_url": "https://github.com/agentscope-ai/agentscope/pull/4339",
       "merged_at": "2026-11-30T06:44:24Z"
