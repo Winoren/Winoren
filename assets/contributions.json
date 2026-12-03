@@ -56,6 +56,8 @@
     "name": "bytedance/deer-flow",
     "url": "https://github.com/bytedance/deer-flow",
     "prs": [
+      "[#8784](https://github.com/bytedance/deer-flow/pull/8784) — fix(runtime): keep delayed cleanup scoped to its stream generation",
+      "[#8771](https://github.com/bytedance/deer-flow/pull/8771) — fix(runtime): keep memory stream event IDs ordered across clock rollback",
       "[#8770](https://github.com/bytedance/deer-flow/pull/8770) — fix(agents): isolate tool progress for embedded threads",
       "[#7642](https://github.com/bytedance/deer-flow/pull/7642) — fix(uploads): resolve conversion settings in the parser worker",
       "[#7049](https://github.com/bytedance/deer-flow/pull/7049) — fix(skills): parse optimizer metadata as YAML",
@@ -324,6 +326,8 @@
   {
     "name": "agentscope-ai/agentscope",
     "prs": [
+      "[#4339](https://github.com/agentscope-ai/agentscope/pull/4339) — fix(agent): shield context compression through repeated cancellation",
+      "[#4337](https://github.com/agentscope-ai/agentscope/pull/4337) — perf(asr): assemble DashScope partial transcripts on read",
       "[#4240](https://github.com/agentscope-ai/agentscope/pull/4240) — fix(rag): cancel sibling knowledge-base searches",
       "[#4238](https://github.com/agentscope-ai/agentscope/pull/4238) — perf(rag): avoid per-character offsets when chunking UTF-8",
       "[#4236](https://github.com/agentscope-ai/agentscope/pull/4236) — fix(rag): skip pictures removed by Word tracked changes",
