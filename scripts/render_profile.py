@@ -68,8 +68,12 @@ for theme, c in PALETTES.items():
     label(parts, 'MERGED PULL REQUESTS', c)
     text(parts, 922, 54, 'github.com/Winoren', c['muted'], 12, mono=True, anchor='end')
     line(parts, 74, c)
-    text(parts, 36, 162, DATA['total'], c['fg'], 76, 700, True)
-    text(parts, 155, 160, '个 PR 已合并', c['fg'], 18, 600)
+    # Keep the label in the same text flow so any digit count or fallback font fits.
+    parts.append(
+        f'<text x="36" y="162" fill="{c["fg"]}">'
+        f'<tspan font-family="{escape(MONO, quote=True)}" font-size="76" font-weight="700">{DATA["total"]}</tspan>'
+        f'<tspan dx="20" dy="-2" font-family="{escape(FONT, quote=True)}" font-size="18" font-weight="600">个 PR 已合并</tspan></text>'
+    )
     text(parts, 40, 194, f"覆盖 {DATA['repo_count']} 个他人仓库", c['secondary'], 14)
     # Every dot represents a merged PR. Stack dots by date without overlap.
     daily = Counter(d.astimezone(NOW.tzinfo).date() for d in merged)
