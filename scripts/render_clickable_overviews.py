@@ -6,7 +6,7 @@ import json,re
 ROOT=Path(__file__).resolve().parents[1]
 STATS=json.loads((ROOT/'assets/stats.json').read_text())
 AVATARS=json.loads((ROOT/'assets/repo-avatars.json').read_text())
-PROFILE_HIDDEN_REPOS = {'labring/FastGPT', 'microsoft/semantic-kernel'}
+PROFILE_HIDDEN_REPOS = {'labring/FastGPT', 'microsoft/semantic-kernel', 'BerriAI/litellm'}
 FONT="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif"
 MONO="ui-monospace,'SF Mono',Menlo,Consolas,monospace"
 
