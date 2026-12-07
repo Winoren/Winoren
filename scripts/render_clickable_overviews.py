@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json,re
+from hashlib import sha256
 ROOT=Path(__file__).resolve().parents[1]
 STATS=json.loads((ROOT/'assets/stats.json').read_text())
 AVATARS=json.loads((ROOT/'assets/repo-avatars.json').read_text())
@@ -14,7 +15,12 @@ def anchor(name):
     return 'pr-'+re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
 
 def picture(stem,alt,width='100%'):
-    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{stem}-dark.svg"><img src="./assets/{stem}-light.svg" width="{width}" alt="{escape(alt,quote=True)}"></picture>'
+    def asset(theme):
+        if stem.endswith('-header'):
+            content = (ROOT/f'assets/{stem}-{theme}.svg').read_bytes()
+            return f'{stem}-{theme}-{sha256(content).hexdigest()[:12]}.svg'
+        return f'{stem}-{theme}.svg'
+    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{asset("dark")}"><img src="./assets/{asset("light")}" width="{width}" alt="{escape(alt,quote=True)}"></picture>'
 
 for theme in ['light','dark']:
     fg,secondary,line=('#1F2328','#59636E','#EAEEF2') if theme=='light' else ('#F0F6FC','#B1BAC4','#30363D')
@@ -23,7 +29,11 @@ for theme in ['light','dark']:
         prefix=base.split('<defs>',1)[0]
         prefix=re.sub(r'height="\d+"', 'height="309"',prefix,count=1)
         prefix=re.sub(r'viewBox="0 0 962 \d+"','viewBox="0 0 962 309"',prefix,count=1)
-        (ROOT/f'assets/{source}-header-{theme}.svg').write_text(prefix+'</svg>\n')
+        content = (prefix+'</svg>\n').encode('utf-8')
+        (ROOT/f'assets/{source}-header-{theme}.svg').write_bytes(content)
+        # GitHub raw redirects drop query strings; use a new path for new content.
+        digest = sha256(content).hexdigest()[:12]
+        (ROOT/f'assets/{source}-header-{theme}-{digest}.svg').write_bytes(content)
     for i,repo in enumerate(STATS['repos']):
         count=repo['count'] or repo['adopted']
         name=escape(repo['name'])
